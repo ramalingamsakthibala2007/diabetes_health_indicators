@@ -1,0 +1,8 @@
+import pandas as pd
+import joblib # load
+
+model = joblib.load('heart_model.pkl')   # Load the saved model
+data_df = pd.read_csv('test_data_diabetes.csv')   # Load Test Data
+x = data_df
+y_pred = model.predict(x)  # Predict
+print("Predictions:", y_pred)
